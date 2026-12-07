@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --ok:#059669; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:720px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.8rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    .haven { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; padding:0.85rem 0; border-bottom:1px solid var(--line); }
+    .haven:last-child { border-bottom:none; }
+    .tag { font-size:0.72rem; font-weight:700; background:#d1fae5; color:#065f46; padding:0.25rem 0.5rem; border-radius:999px; }
+    .btn { background:var(--rose); color:white; border:none; border-radius:999px; padding:0.7rem 1.15rem; font-weight:700; cursor:pointer; margin-top:0.5rem; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+    .warn { background:var(--blush); border-radius:12px; padding:0.85rem; font-size:0.85rem; margin-top:0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Kimbilio Haven</div>
+    <a href="/">Home</a>
+  </div>
+  <main>
+    <h1>A quiet door when you need one.</h1>
+    <p class="sub">Vetted temporary refuge contacts — discreet by design. Never a substitute for emergency services.</p>
+
+    <div class="card">
+      <div class="haven">
+        <div>
+          <strong>Westlands network host</strong><br>
+          <span style="color:var(--muted);font-size:0.85rem">Women-only · verified partner · evening intake</span>
+        </div>
+        <span class="tag">Open</span>
+      </div>
+      <div class="haven">
+        <div>
+          <strong>Eastlands community refuge</strong><br>
+          <span style="color:var(--muted);font-size:0.85rem">Family-friendly · faith partner · transport support</span>
+        </div>
+        <span class="tag">Open</span>
+      </div>
+      <div class="haven">
+        <div>
+          <strong>Campus liaison (demo)</strong><br>
+          <span style="color:var(--muted);font-size:0.85rem">Student safety desk · daytime</span>
+        </div>
+        <span class="tag">Limited</span>
+      </div>
+      <button class="btn" type="button" onclick="alert('Demo: discreet contact request queued to the nearest open Haven partner. In production this never shows the full address until safety checks pass.')">Request discreet contact</button>
+      <div class="warn"><strong>Duress-aware:</strong> If you are being watched, use the duress option in Circle / Sauti. A normal-looking screen can still alert your trusted people.</div>
+      <p class="note">Haven hosts are vetted and can refuse capacity. Immediate danger → 999 / 112 / 1195.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mtoto · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:720px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.8rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    .alert-card { border:2px solid var(--rose); border-radius:18px; padding:1.25rem; background:linear-gradient(180deg,#fff,#fff7f9); }
+    .rings { display:flex; gap:0.5rem; flex-wrap:wrap; margin:0.75rem 0; }
+    .ring { font-size:0.75rem; font-weight:700; padding:0.3rem 0.6rem; border-radius:999px; background:var(--blush); color:var(--rose); }
+    .btn { background:var(--rose); color:white; border:none; border-radius:999px; padding:0.7rem 1.15rem; font-weight:700; cursor:pointer; margin-top:0.5rem; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+    label { display:block; font-size:0.8rem; color:var(--muted); font-weight:600; margin:0.5rem 0 0.3rem; }
+    input, textarea { width:100%; border:1px solid var(--line); border-radius:12px; padding:0.7rem; font:inherit; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Kimbilio Mtoto</div>
+    <a href="/">Home</a>
+  </div>
+  <main>
+    <h1>Faster eyes. Careful hands.</h1>
+    <p class="sub">Missing-child alert cards with expanding geo-rings to pre-registered Alert Champions — always alongside official channels like Childline 116.</p>
+
+    <div class="card alert-card">
+      <div style="font-size:0.75rem;font-weight:700;color:var(--rose);letter-spacing:0.04em">DEMO ALERT CARD</div>
+      <h3 style="margin:0.4rem 0">Child · first name only · age band</h3>
+      <p style="color:var(--muted);font-size:0.9rem">Last seen: area descriptor · clothing colour · time window</p>
+      <div class="rings">
+        <span class="ring">Ring 1 · 5km</span>
+        <span class="ring">Ring 2 · 10km</span>
+        <span class="ring">Ring 3 · 20km</span>
+      </div>
+      <p style="font-size:0.85rem">Sightings report via secure form — parent contact stays protected.</p>
+    </div>
+
+    <div class="card">
+      <h3>Create alert (demo form)</h3>
+      <label>First name / initials only</label>
+      <input placeholder="e.g. A." />
+      <label>Age band</label>
+      <input placeholder="e.g. 7–9" />
+      <label>Last known area (no exact home address)</label>
+      <textarea rows="2" placeholder="Estate / landmark / time"></textarea>
+      <button class="btn" type="button" onclick="alert('Demo only. Production Mtoto requires verification workflows and partnership with official child-protection channels (e.g. Childline 116). Always report missing children to police and official hotlines.')">Generate share card</button>
+      <p class="note">Mtoto amplifies verified alerts to willing community champions. It does not replace police reports or Childline 116.</p>
+    </div>
+  </main>
+</body>
+</html>
