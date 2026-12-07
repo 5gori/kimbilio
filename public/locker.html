@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence Locker · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.2rem; margin-bottom:1rem; }
+    label { display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:0.3rem; }
+    textarea, select, input { width:100%; border:1px solid var(--line); border-radius:12px; padding:0.75rem; font:inherit; margin-bottom:0.75rem; background:#fff; }
+    button { background:var(--rose); color:#fff; border:none; border-radius:999px; padding:0.7rem 1.15rem; font-weight:700; cursor:pointer; }
+    .entry { border-left:3px solid var(--rose); padding:0.65rem 0.85rem; margin-bottom:0.65rem; background:var(--blush); border-radius:0 12px 12px 0; font-size:0.9rem; }
+    .entry time { display:block; font-size:0.72rem; color:var(--muted); margin-bottom:0.2rem; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Evidence Locker</div>
+    <a href="/features.html">All features</a>
+  </div>
+  <main>
+    <h1>Your memory, on your terms.</h1>
+    <p class="sub">A private locker for what happened — times, places, patterns. Not a public feed. Not automatic police report. Yours until you say otherwise.</p>
+
+    <div class="panel">
+      <label>What do you want to remember? (no names required)</label>
+      <textarea id="body" rows="3" placeholder="e.g. Same man at the stage three evenings this week. Black jacket. Stood too close on the queue."></textarea>
+      <label>Type</label>
+      <select id="type">
+        <option>Unwanted attention</option>
+        <option>Followed / watched</option>
+        <option>Workplace / school</option>
+        <option>Home / relationship</option>
+        <option>Other</option>
+      </select>
+      <button type="button" onclick="saveEntry()">Lock this note</button>
+      <p class="note">Demo stores only in this browser session. Production design: end-to-end encrypted, exportable PDF/CSV when you choose, deletable anytime.</p>
+    </div>
+
+    <div class="panel">
+      <strong style="display:block;margin-bottom:0.75rem">Locked entries (this device · demo)</strong>
+      <div id="list"><div class="entry"><time>Demo sample</time>Pattern note placeholder — your real entries appear here only on your device.</div></div>
+    </div>
+  </main>
+  <script>
+    const key = 'kimbilio_locker_demo';
+    function load(){
+      const items = JSON.parse(localStorage.getItem(key) || '[]');
+      const list = document.getElementById('list');
+      if(!items.length) return;
+      list.innerHTML = items.map(e => `<div class="entry"><time>${e.at} · ${e.type}</time>${e.body}</div>`).join('');
+    }
+    function saveEntry(){
+      const body = document.getElementById('body').value.trim();
+      if(!body) return;
+      const type = document.getElementById('type').value;
+      const items = JSON.parse(localStorage.getItem(key) || '[]');
+      items.unshift({ body, type, at: new Date().toLocaleString() });
+      localStorage.setItem(key, JSON.stringify(items.slice(0,20)));
+      document.getElementById('body').value='';
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>

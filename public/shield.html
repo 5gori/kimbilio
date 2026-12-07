@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shield Mode · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --deep:#881337; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.35rem; margin-bottom:1rem; }
+    .switch-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
+    .toggle { width:56px; height:32px; border-radius:999px; background:#e7e5e4; position:relative; cursor:pointer; transition:background .2s; }
+    .toggle.on { background:var(--rose); }
+    .toggle i { position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#fff; transition:left .2s; }
+    .toggle.on i { left:27px; }
+    .status { font-size:0.85rem; font-weight:700; color:var(--rose); min-height:1.2em; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:1rem; }
+    button { border:none; border-radius:14px; padding:0.85rem; font-weight:700; font-size:0.9rem; cursor:pointer; }
+    .primary { background:var(--rose); color:#fff; }
+    .soft { background:var(--blush); color:var(--deep); }
+    .ghost { background:#fff; border:1px solid var(--line); color:var(--ink); grid-column:1/-1; }
+    .timer { font-family:'Fraunces',serif; font-size:2.4rem; color:var(--deep); text-align:center; margin:0.5rem 0; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.85rem; line-height:1.45; }
+    ul { margin:0.5rem 0 0 1.1rem; color:var(--muted); font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Shield Mode</div>
+    <a href="/features.html">All features</a>
+  </div>
+  <main>
+    <h1>Arm up without looking alarmed.</h1>
+    <p class="sub">Shield Mode is your quiet bodyguard setting — timed check-ins, exit tools, and Circle standby in one gesture.</p>
+
+    <div class="panel">
+      <div class="switch-row">
+        <div>
+          <strong>Shield Mode</strong>
+          <div style="font-size:0.8rem;color:var(--muted)">Silent · Circle notified you’re active</div>
+        </div>
+        <div class="toggle" id="toggle" onclick="arm()"><i></i></div>
+      </div>
+      <div class="status" id="status">Off — tap to arm for this trip</div>
+      <div class="timer" id="timer">--:--</div>
+      <div class="actions">
+        <button class="primary" type="button" onclick="fakeCall()">Fake call exit</button>
+        <button class="soft" type="button" onclick="extend()">+15 min</button>
+        <button class="ghost" type="button" onclick="allOk()">I’m home · disarm</button>
+      </div>
+      <p class="note">If the timer ends with no response, your Circle gets a welfare prompt — not a public alert. You choose who is in that Circle.</p>
+    </div>
+
+    <div class="panel">
+      <strong>What Shield arms</strong>
+      <ul>
+        <li>Countdown with one-tap “still moving”</li>
+        <li>Fake incoming call screen to exit a situation</li>
+        <li>Optional live share to Circle only (auto-expires)</li>
+        <li>Duress PIN path that looks like a normal disarm</li>
+      </ul>
+    </div>
+  </main>
+  <script>
+    let armed = false, left = 0, iv = null;
+    const toggle = document.getElementById('toggle');
+    const status = document.getElementById('status');
+    const timer = document.getElementById('timer');
+    function fmt(s){ const m=Math.floor(s/60); const ss=s%60; return `${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`; }
+    function tick(){ if(left<=0){ clearInterval(iv); status.textContent='Timer ended — Circle welfare prompt would send (demo)'; timer.textContent='00:00'; return; } timer.textContent=fmt(left); left--; }
+    function arm(){
+      armed = !armed;
+      toggle.classList.toggle('on', armed);
+      if(armed){ left = 20*60; status.textContent='Armed · 20 min trip window'; clearInterval(iv); iv=setInterval(tick,1000); tick(); }
+      else { clearInterval(iv); status.textContent='Off — tap to arm for this trip'; timer.textContent='--:--'; }
+    }
+    function extend(){ if(!armed) return arm(); left+=15*60; status.textContent='Extended · Circle still on standby'; }
+    function allOk(){ armed=false; toggle.classList.remove('on'); clearInterval(iv); status.textContent='Disarmed · Glad you’re safe'; timer.textContent='--:--'; }
+    function fakeCall(){ alert('Demo: full-screen fake incoming call (Mom / Boss / Saved name) with accept → exit dialogue. Looks ordinary to anyone nearby.'); }
+  </script>
+</body>
+</html>

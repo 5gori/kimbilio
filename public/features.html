@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Features · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --deep:#881337; --gold:#b45309; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; background:rgba(255,247,249,0.95); z-index:20; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:920px; margin:0 auto; padding:1.75rem 1.25rem 3.5rem; }
+    h1 { font-family:'Fraunces',serif; font-size:clamp(1.9rem,4vw,2.4rem); margin-bottom:0.4rem; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin-bottom:1.75rem; max-width:36rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    @media (max-width:720px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.25rem; transition:transform .15s, box-shadow .15s; }
+    .card:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(225,29,114,0.08); }
+    .badge { display:inline-block; font-size:0.68rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--deep); background:var(--blush); padding:0.25rem 0.5rem; border-radius:999px; margin-bottom:0.65rem; }
+    .badge.gold { background:#fef3c7; color:var(--gold); }
+    .card h3 { font-size:1.08rem; margin-bottom:0.4rem; }
+    .card p { color:var(--muted); font-size:0.9rem; }
+    .card ul { margin:0.65rem 0 0 1.1rem; color:var(--muted); font-size:0.86rem; }
+    .card li { margin-bottom:0.25rem; }
+    .cta { margin-top:1.75rem; background:linear-gradient(135deg,#881337,#e11d72); color:#fff; border-radius:22px; padding:1.5rem; }
+    .cta h2 { font-family:'Fraunces',serif; font-size:1.4rem; margin-bottom:0.4rem; }
+    .btn { display:inline-block; margin-top:0.85rem; background:#fff; color:var(--deep); font-weight:700; padding:0.65rem 1.1rem; border-radius:999px; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:1.25rem; line-height:1.45; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Kimbilio · Power Features</div>
+    <a href="/">Home</a>
+  </div>
+  <main>
+    <h1>Built for how women actually move through the world.</h1>
+    <p class="lead">Not another panic button. A private intelligence layer — discreet, consent-first, and designed for ladies, girls, night-shift workers, students, and mothers.</p>
+
+    <div class="grid">
+      <a class="card" href="/shield.html">
+        <div class="badge">Signature</div>
+        <h3>Shield Mode</h3>
+        <p>One switch that arms timed silent check-ins, fake-call exit, and Circle standby — for late walks, night shifts, and “this matatu feels off.”</p>
+      </a>
+      <a class="card" href="/locker.html">
+        <div class="badge">Private</div>
+        <h3>Evidence Locker</h3>
+        <p>Encrypted personal log of incidents, screenshots notes, and times. You hold the key. Export only when <em>you</em> choose — for a report, a friend, or never.</p>
+      </a>
+      <a class="card" href="/sister-signal.html">
+        <div class="badge">Community</div>
+        <h3>Sister Signal</h3>
+        <p>Discreet emoji / phrase codes for buses, stages, hostels, and salons. A shared language that says “walk with me” without announcing danger.</p>
+      </a>
+      <a class="card" href="/night-shift.html">
+        <div class="badge">Workers</div>
+        <h3>Night Shift Companion</h3>
+        <p>For nurses, cleaners, salonists, factory and hospitality women. Auto check-in windows for clock-out and the last-mile home.</p>
+      </a>
+      <a class="card" href="/scripts.html">
+        <div class="badge">Genius</div>
+        <h3>Boundary Scripts</h3>
+        <p>Ready language for hard moments — declining a ride, exiting a date, speaking to a stage agent, telling a friend you need extraction.</p>
+      </a>
+      <a class="card" href="/glow.html">
+        <div class="badge gold">Unique</div>
+        <h3>Glow Map</h3>
+        <p>Not only risk — places women rate as respectful, well-lit, and easy to get help. Safety is also knowing where you <em>can</em> breathe.</p>
+      </a>
+      <div class="card">
+        <div class="badge">Circle+</div>
+        <h3>Voice True-Check</h3>
+        <p>Optional short voice check-in your Circle learns as “really me.” Text-only “I’m fine” can still trigger a soft welfare prompt if it breaks your pattern.</p>
+        <ul>
+          <li>You opt in</li>
+          <li>Stored only for your Circle logic</li>
+          <li>Never public</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">Girls</div>
+        <h3>Campus & Hostel Layer</h3>
+        <p>Night library walks, hostel gate check-ins, and peer buddy matching within verified campus Circles — with admin-free student control.</p>
+        <ul>
+          <li>Curfew-aware reminders (optional)</li>
+          <li>Trusted corridor tips</li>
+          <li>No public shaming feeds</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Power without performance.</h2>
+      <p style="opacity:0.92">Every advanced feature is optional, reversible, and designed so a woman can look like she’s just using her phone — while her Circle already knows what she needs.</p>
+      <a class="btn" href="/shield.html">Try Shield Mode demo</a>
+    </div>
+    <p class="note">Kimbilio is not an emergency service. In immediate danger call 999 / 112 / 1195. Features support peer coordination and personal readiness; they do not guarantee outcomes. Voice and locker data remain under user control in production designs.</p>
+  </main>
+</body>
+</html>

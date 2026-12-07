@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow Map · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --ok:#059669; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .map { height:200px; border-radius:18px; border:1px solid var(--line); margin-bottom:1rem; background: radial-gradient(circle at 35% 45%, rgba(5,150,105,0.25), transparent 40%), radial-gradient(circle at 70% 40%, rgba(5,150,105,0.18), transparent 35%), linear-gradient(180deg,#fff,#ecfdf5); }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.1rem; margin-bottom:0.75rem; }
+    .tag { font-size:0.72rem; font-weight:700; color:#065f46; background:#d1fae5; padding:0.2rem 0.5rem; border-radius:999px; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Glow Map</div>
+    <a href="/features.html">All features</a>
+  </div>
+  <main>
+    <h1>Where women say they can breathe.</h1>
+    <p class="sub">Radar shows risk. Glow shows respect — well-lit stretches, helpful stages, cafés that feel safe to wait in. Both are power.</p>
+    <div class="map"></div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Artcafe stretch · Kilimani</strong><span class="tag">High glow</span></div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-top:0.35rem">Women report good lighting, staff awareness, easy ride pickup.</p>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Campus library path</strong><span class="tag">Glow after 7pm</span></div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-top:0.35rem">Peer-verified buddy culture; lighting improved after student push.</p>
+    </div>
+    <p class="note">Glow is directional community sentiment, not a guarantee. Always pair with your own judgement and emergency options.</p>
+  </main>
+</body>
+</html>
