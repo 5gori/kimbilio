@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Shield · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0c0a09; --surface:#1c1917; --ink:#fafaf9; --muted:#a8a29e; --rose:#fb7185; --line:#292524; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:.9rem; }
+    main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.75rem; margin-bottom:.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    .row { display:flex; justify-content:space-between; align-items:center; padding:.65rem 0; border-bottom:1px solid var(--line); }
+    .row:last-child { border-bottom:none; }
+    .toggle { width:46px; height:28px; background:#44403c; border-radius:99px; position:relative; }
+    .toggle.on { background:var(--rose); }
+    .toggle i { position:absolute; top:3px; left:3px; width:22px; height:22px; background:#fff; border-radius:50%; transition:.15s; }
+    .toggle.on i { left:21px; }
+    .btn { background:var(--rose); color:#1c1917; border:none; border-radius:999px; padding:.7rem 1.15rem; font-weight:700; cursor:pointer; margin-top:.5rem; }
+    .note { font-size:.8rem; color:var(--muted); margin-top:.75rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">Night Shield</div>
+    <a href="/features.html">All features</a>
+  </div>
+  <main>
+    <h1>After dark, defaults get sharper.</h1>
+    <p class="sub">You choose the hours. Kimbilio quietly upgrades check-ins, route tips, and one-person live windows — without turning your phone into an alarm for everyone.</p>
+
+    <div class="card">
+      <div class="row"><span>Night Shield active</span><div class="toggle on"><i></i></div></div>
+      <div class="row"><span>Window</span><strong>20:00 – 06:00</strong></div>
+      <div class="row"><span>Faster Circle ping</span><div class="toggle on"><i></i></div></div>
+      <div class="row"><span>Njia lit-route tips</span><div class="toggle on"><i></i></div></div>
+      <div class="row"><span>Live share with 1 person</span><strong>Wanjikũ</strong></div>
+      <button class="btn" type="button" onclick="alert('Night Shield preferences saved for this device (demo).')">Save night preferences</button>
+      <p class="note">Live sharing is optional, timed, and limited to people you pick. Emergency: 999 / 112 / 1195.</p>
+    </div>
+  </main>
+</body>
+</html>

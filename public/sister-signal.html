@@ -9,18 +9,22 @@
     :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
-    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
-    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .top { border-bottom:1px solid var(--line); padding:.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:.5rem; align-items:center; }
     .brand img { width:28px; height:28px; }
-    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:.9rem; }
     main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.75rem; margin-bottom:.35rem; }
     .sub { color:var(--muted); margin-bottom:1.25rem; }
-    .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.2rem; margin-bottom:1rem; }
-    .code { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:0.75rem 0; border-bottom:1px solid var(--line); }
-    .code:last-child { border-bottom:none; }
-    .emoji { font-size:1.6rem; }
-    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    label { display:block; font-size:.8rem; color:var(--muted); font-weight:600; margin:.5rem 0 .3rem; }
+    input, textarea, select { width:100%; border:1px solid var(--line); border-radius:12px; padding:.7rem; font:inherit; margin-bottom:.5rem; }
+    .btn { background:var(--rose); color:#fff; border:none; border-radius:999px; padding:.7rem 1.15rem; font-weight:700; cursor:pointer; }
+    .chat { background:#f5f5f4; border-radius:14px; padding:1rem; margin-top:.75rem; }
+    .bubble { background:#fff; border:1px solid var(--line); border-radius:12px; padding:.65rem .8rem; margin:.4rem 0; font-size:.9rem; max-width:90%; }
+    .bubble.them { margin-right:auto; }
+    .bubble.me { margin-left:auto; background:var(--blush); border-color:transparent; }
+    .note { font-size:.8rem; color:var(--muted); margin-top:.75rem; }
   </style>
 </head>
 <body>
@@ -29,16 +33,32 @@
     <a href="/features.html">All features</a>
   </div>
   <main>
-    <h1>A language only we need to know.</h1>
-    <p class="sub">Discreet signals for stages, hostels, salons, and group chats — so “walk with me” doesn’t require a speech.</p>
+    <h1>Look ordinary. Mean everything.</h1>
+    <p class="sub">Agree a boring phrase with your Circle. When you send it, they know to call with a cover story — so you can step away without explaining to the room.</p>
 
-    <div class="panel">
-      <div class="code"><div><strong>🌸 + location pin</strong><div style="font-size:0.85rem;color:var(--muted)">Soft ask: “Can you walk with me?”</div></div><div class="emoji">🌸</div></div>
-      <div class="code"><div><strong>🚌 same bus</strong><div style="font-size:0.85rem;color:var(--muted)">“Stay on this matatu with me until my stage.”</div></div><div class="emoji">🚌</div></div>
-      <div class="code"><div><strong>📞 “Mum calling”</strong><div style="font-size:0.85rem;color:var(--muted)">Cover to exit a conversation or seat.</div></div><div class="emoji">📞</div></div>
-      <div class="code"><div><strong>🟣 purple heart</strong><div style="font-size:0.85rem;color:var(--muted)">Private Circle: “I don’t feel safe explaining.”</div></div><div class="emoji">💜</div></div>
-      <div class="code"><div><strong>🌾 harvest code</strong><div style="font-size:0.85rem;color:var(--muted)">Work-looking SMS that means “need focal point.”</div></div><div class="emoji">🌾</div></div>
-      <p class="note">Signals are community conventions — not magic. Teach them in your Circle and campus groups. Combine with Shield Mode when you need backup beyond a look.</p>
+    <div class="card">
+      <label>Your signal phrase</label>
+      <input id="phrase" value="Did you get the shopping list?" />
+      <label>Cover call should sound like</label>
+      <select>
+        <option>Mum — urgent, come home</option>
+        <option>Boss — need you on a call</option>
+        <option>Roommate — keys / locked out</option>
+        <option>Custom voice note</option>
+      </select>
+      <label>Who receives it</label>
+      <input value="Amina, Wanjikũ (Circle)" />
+      <button class="btn" type="button" onclick="alert('Sister Signal saved. Your Circle will treat this phrase as a cover-call request.')">Save signal</button>
+    </div>
+
+    <div class="card">
+      <strong>Preview</strong>
+      <div class="chat">
+        <div class="bubble them">You free later?</div>
+        <div class="bubble me">Did you get the shopping list?</div>
+        <div class="bubble them" style="font-size:.8rem;color:var(--muted)">⟶ triggers cover call to you in ~20s</div>
+      </div>
+      <p class="note">Works best when your Circle has practised once. Not an emergency service — if you are in danger call 999 / 112 / 1195.</p>
     </div>
   </main>
 </body>
