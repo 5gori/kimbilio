@@ -9,49 +9,47 @@
     :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
-    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
-    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
-    .brand img { width:28px; height:28px; }
-    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    .top { border-bottom:1px solid var(--line); padding:.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:.9rem; }
     main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.75rem; margin-bottom:.35rem; }
     .sub { color:var(--muted); margin-bottom:1.25rem; }
-    .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.2rem; margin-bottom:0.85rem; }
-    .panel h3 { font-size:0.95rem; margin-bottom:0.4rem; color:var(--rose); }
-    .line { background:var(--blush); border-radius:12px; padding:0.75rem 0.9rem; font-size:0.92rem; margin-top:0.4rem; }
-    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.1rem; margin-bottom:.75rem; }
+    .card h3 { font-size:.95rem; margin-bottom:.35rem; color:var(--rose); }
+    .card p { font-size:.95rem; }
+    .sw { color:var(--muted); font-size:.88rem; margin-top:.35rem; }
   </style>
 </head>
 <body>
   <div class="top">
-    <div class="brand"><img src="/logo.svg" alt="" /> Boundary Scripts</div>
-    <a href="/features.html">All features</a>
+    <div class="brand">Boundary Scripts</div>
+    <a href="/">Home</a>
   </div>
   <main>
-    <h1>Words when your mind goes blank.</h1>
-    <p class="sub">Short, usable lines for real Kenyan situations — not lecture-hall theory.</p>
+    <h1>When your mind goes blank.</h1>
+    <p class="sub">Short lines in English and Kiswahili — firm, reusable, no debate required.</p>
 
-    <div class="panel">
-      <h3>Declining a ride</h3>
-      <div class="line">“Nashukuru, nangoja mtu wangu — wamefikia tu.”</div>
-      <div class="line">“I’m good — my people are already on the way.”</div>
+    <div class="card">
+      <h3>Leaving a situation</h3>
+      <p>“I have to go — my ride is here.”</p>
+      <p class="sw">“Lazima niende — safari yangu imefika.”</p>
     </div>
-    <div class="panel">
-      <h3>Exit a date / meetup</h3>
-      <div class="line">“I need to take this call outside.” → Shield fake-call</div>
-      <div class="line">“Something came up at home. I’m leaving now.”</div>
+    <div class="card">
+      <h3>Unwanted attention</h3>
+      <p>“I’m not interested. Please stop.”</p>
+      <p class="sw">“Sivutiwi. Tafadhali acha.”</p>
     </div>
-    <div class="panel">
-      <h3>Text your Circle for extraction</h3>
-      <div class="line">💜 + pin = “Don’t call. Come or stay on the line.”</div>
-      <div class="line">“Can you ring me and keep talking until I’m on the matatu?”</div>
+    <div class="card">
+      <h3>Workplace boundary</h3>
+      <p>“That comment isn’t okay. Don’t do it again.”</p>
+      <p class="sw">“Maneno hayo si sawa. Usirudie.”</p>
     </div>
-    <div class="panel">
-      <h3>Stage / street firmness</h3>
-      <div class="line">“Usinishikie. Niko sawa.”</div>
-      <div class="line">“Don’t touch me. I’m fine walking.”</div>
+    <div class="card">
+      <h3>Buying time</h3>
+      <p>“I need to check with someone before I decide.”</p>
+      <p class="sw">“Lazima niongee na mtu kwanza.”</p>
     </div>
-    <p class="note">Scripts are optional aids. Your safety plan still includes official emergency lines when needed.</p>
   </main>
 </body>
 </html>

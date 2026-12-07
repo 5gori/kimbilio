@@ -9,35 +9,29 @@
     :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
-    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
-    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
-    .brand img { width:28px; height:28px; }
-    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    .top { border-bottom:1px solid var(--line); padding:.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:.9rem; }
     main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.75rem; margin-bottom:.35rem; }
     .sub { color:var(--muted); margin-bottom:1.25rem; }
-    .panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.2rem; margin-bottom:1rem; }
-    .row { display:flex; justify-content:space-between; padding:0.65rem 0; border-bottom:1px solid var(--line); font-size:0.92rem; }
-    .row:last-child { border-bottom:none; }
-    .btn { background:var(--rose); color:#fff; border:none; border-radius:999px; padding:0.7rem 1.15rem; font-weight:700; cursor:pointer; margin-top:0.5rem; }
-    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    .btn { background:var(--rose); color:#fff; border:none; border-radius:999px; padding:.7rem 1.15rem; font-weight:700; cursor:pointer; }
+    .note { font-size:.8rem; color:var(--muted); margin-top:.75rem; }
   </style>
 </head>
 <body>
   <div class="top">
-    <div class="brand"><img src="/logo.svg" alt="" /> Night Shift Companion</div>
-    <a href="/features.html">All features</a>
+    <div class="brand">Night Shift Companion</div>
+    <a href="/">Home</a>
   </div>
   <main>
-    <h1>For the women who close the shift.</h1>
-    <p class="sub">Nurses. Cleaners. Salonists. Hotel and factory teams. The last mile home is a safety problem — this companion is built for that window.</p>
-    <div class="panel">
-      <div class="row"><span>Clock-out window</span><strong>05:00 – 05:30</strong></div>
-      <div class="row"><span>Auto Shield</span><strong>On at clock-out</strong></div>
-      <div class="row"><span>Circle standby</span><strong>2 people</strong></div>
-      <div class="row"><span>Home confirm</span><strong>Required once</strong></div>
-      <button class="btn" type="button" onclick="alert('Demo: Night Shift profile saved. At clock-out, Shield Mode auto-arms and your Circle gets a quiet standby notice.')">Save night profile</button>
-      <p class="note">Designed with shift workers in mind — not generic “fitness tracking.” Missed home-confirm sends a welfare check, not a public post.</p>
+    <h1>For the women who close the shop.</h1>
+    <p class="sub">Nurses, salonists, cleaners, waitresses, factory shifts — auto-arm Shield at clock-out, confirm you got home, then sleep.</p>
+    <div class="card">
+      <p style="margin-bottom:.75rem;color:var(--muted);font-size:.92rem"><strong style="color:var(--ink)">Flow:</strong> Shift ends → Shield ON → optional ride share to one person → “I’m home” clears everything in one tap.</p>
+      <button class="btn" type="button" onclick="alert('Demo: clock-out detected. Shield armed for commute. Amina will only be pinged if check-ins are missed.')">Simulate clock-out</button>
+      <p class="note">Built for tired hands. Minimal taps. No public drama.</p>
     </div>
   </main>
 </body>

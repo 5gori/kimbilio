@@ -9,83 +9,60 @@
     :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --deep:#881337; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
-    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
-    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .top { border-bottom:1px solid var(--line); padding:.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:.5rem; align-items:center; }
     .brand img { width:28px; height:28px; }
-    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:.9rem; }
     main { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-    h1 { font-family:'Fraunces',serif; font-size:1.85rem; margin-bottom:0.35rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.8rem; margin-bottom:.35rem; }
     .sub { color:var(--muted); margin-bottom:1.25rem; }
-    .panel { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.35rem; margin-bottom:1rem; }
-    .switch-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
-    .toggle { width:56px; height:32px; border-radius:999px; background:#e7e5e4; position:relative; cursor:pointer; transition:background .2s; }
-    .toggle.on { background:var(--rose); }
-    .toggle i { position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#fff; transition:left .2s; }
-    .toggle.on i { left:27px; }
-    .status { font-size:0.85rem; font-weight:700; color:var(--rose); min-height:1.2em; }
-    .actions { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:1rem; }
-    button { border:none; border-radius:14px; padding:0.85rem; font-weight:700; font-size:0.9rem; cursor:pointer; }
-    .primary { background:var(--rose); color:#fff; }
-    .soft { background:var(--blush); color:var(--deep); }
-    .ghost { background:#fff; border:1px solid var(--line); color:var(--ink); grid-column:1/-1; }
-    .timer { font-family:'Fraunces',serif; font-size:2.4rem; color:var(--deep); text-align:center; margin:0.5rem 0; }
-    .note { font-size:0.8rem; color:var(--muted); margin-top:0.85rem; line-height:1.45; }
-    ul { margin:0.5rem 0 0 1.1rem; color:var(--muted); font-size:0.88rem; }
+    .hero-shield {
+      background:linear-gradient(145deg,#881337,#e11d72); color:#fff; border-radius:24px; padding:1.5rem; margin-bottom:1.25rem; text-align:center;
+    }
+    .hero-shield strong { display:block; font-family:'Fraunces',serif; font-size:1.4rem; margin:.5rem 0; }
+    .btn { background:#fff; color:var(--deep); border:none; border-radius:999px; padding:.75rem 1.3rem; font-weight:800; cursor:pointer; margin:.3rem; }
+    .btn-soft { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    .row { display:flex; justify-content:space-between; padding:.55rem 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+    .row:last-child { border-bottom:none; }
+    .note { font-size:.8rem; color:var(--muted); margin-top:.75rem; }
   </style>
 </head>
 <body>
   <div class="top">
     <div class="brand"><img src="/logo.svg" alt="" /> Shield Mode</div>
-    <a href="/features.html">All features</a>
+    <a href="/">Home</a>
   </div>
   <main>
-    <h1>Arm up without looking alarmed.</h1>
-    <p class="sub">Shield Mode is your quiet bodyguard setting — timed check-ins, exit tools, and Circle standby in one gesture.</p>
+    <h1>One switch. Walk protected.</h1>
+    <p class="sub">For the last kilometre, the night shift, the unfamiliar estate. Shield Mode arms silent check-ins, Exit Call, and Circle standby — without a public scene.</p>
 
-    <div class="panel">
-      <div class="switch-row">
-        <div>
-          <strong>Shield Mode</strong>
-          <div style="font-size:0.8rem;color:var(--muted)">Silent · Circle notified you’re active</div>
-        </div>
-        <div class="toggle" id="toggle" onclick="arm()"><i></i></div>
+    <div class="hero-shield">
+      <div style="opacity:.85;font-size:.85rem">Status</div>
+      <strong id="status">Shield is off</strong>
+      <div>
+        <button class="btn" type="button" onclick="on()">Activate 20 min</button>
+        <button class="btn btn-soft" type="button" onclick="off()">Turn off</button>
       </div>
-      <div class="status" id="status">Off — tap to arm for this trip</div>
-      <div class="timer" id="timer">--:--</div>
-      <div class="actions">
-        <button class="primary" type="button" onclick="fakeCall()">Fake call exit</button>
-        <button class="soft" type="button" onclick="extend()">+15 min</button>
-        <button class="ghost" type="button" onclick="allOk()">I’m home · disarm</button>
-      </div>
-      <p class="note">If the timer ends with no response, your Circle gets a welfare prompt — not a public alert. You choose who is in that Circle.</p>
     </div>
 
-    <div class="panel">
-      <strong>What Shield arms</strong>
-      <ul>
-        <li>Countdown with one-tap “still moving”</li>
-        <li>Fake incoming call screen to exit a situation</li>
-        <li>Optional live share to Circle only (auto-expires)</li>
-        <li>Duress PIN path that looks like a normal disarm</li>
-      </ul>
+    <div class="card">
+      <div class="row"><span>Silent check-in every</span><strong>4 min</strong></div>
+      <div class="row"><span>Missed check-ins before ping</span><strong>2</strong></div>
+      <div class="row"><span>Circle standby</span><strong>Amina · Wanjikũ</strong></div>
+      <div class="row"><span>Exit Call ready</span><strong>Mum script</strong></div>
+      <div class="row"><span>Auto Night Shield</span><strong>After 20:00</strong></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:.5rem">While Shield is on</h3>
+      <p style="color:var(--muted);font-size:.9rem">You get a gentle private prompt on a timer. Tap once = I’m fine. Miss twice = your Circle gets a discreet welfare request — not a public broadcast.</p>
+      <p class="note">Shield Mode is optional readiness software. Immediate danger → 999 / 112 / 1195.</p>
     </div>
   </main>
   <script>
-    let armed = false, left = 0, iv = null;
-    const toggle = document.getElementById('toggle');
-    const status = document.getElementById('status');
-    const timer = document.getElementById('timer');
-    function fmt(s){ const m=Math.floor(s/60); const ss=s%60; return `${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`; }
-    function tick(){ if(left<=0){ clearInterval(iv); status.textContent='Timer ended — Circle welfare prompt would send (demo)'; timer.textContent='00:00'; return; } timer.textContent=fmt(left); left--; }
-    function arm(){
-      armed = !armed;
-      toggle.classList.toggle('on', armed);
-      if(armed){ left = 20*60; status.textContent='Armed · 20 min trip window'; clearInterval(iv); iv=setInterval(tick,1000); tick(); }
-      else { clearInterval(iv); status.textContent='Off — tap to arm for this trip'; timer.textContent='--:--'; }
-    }
-    function extend(){ if(!armed) return arm(); left+=15*60; status.textContent='Extended · Circle still on standby'; }
-    function allOk(){ armed=false; toggle.classList.remove('on'); clearInterval(iv); status.textContent='Disarmed · Glad you’re safe'; timer.textContent='--:--'; }
-    function fakeCall(){ alert('Demo: full-screen fake incoming call (Mom / Boss / Saved name) with accept → exit dialogue. Looks ordinary to anyone nearby.'); }
+    function on(){ document.getElementById('status').textContent = 'Shield ON · 19:42 left'; alert('Shield Mode armed for 20 minutes. Silent check-ins every 4 min.'); }
+    function off(){ document.getElementById('status').textContent = 'Shield is off'; }
   </script>
 </body>
 </html>
