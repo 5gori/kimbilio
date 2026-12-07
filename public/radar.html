@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --deep:#881337; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; background:rgba(255,247,249,0.95); position:sticky; top:0; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:900px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.8rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .map {
+      height:320px; border-radius:20px; border:1px solid var(--line); background:
+        radial-gradient(circle at 30% 40%, rgba(225,29,114,0.25), transparent 40%),
+        radial-gradient(circle at 65% 55%, rgba(251,113,133,0.2), transparent 35%),
+        radial-gradient(circle at 48% 70%, rgba(225,29,114,0.12), transparent 30%),
+        linear-gradient(180deg, #fff 0%, #ffe4e9 100%);
+      position:relative; overflow:hidden; margin-bottom:1.25rem;
+    }
+    .pin {
+      position:absolute; width:14px; height:14px; border-radius:50%;
+      background:var(--rose); border:2px solid white; box-shadow:0 2px 8px rgba(225,29,114,0.4);
+    }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin-bottom:1rem; }
+    label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:0.35rem; font-weight:600; }
+    textarea, select { width:100%; border:1px solid var(--line); border-radius:12px; padding:0.75rem; font:inherit; background:#fff; margin-bottom:0.75rem; }
+    button { background:var(--rose); color:white; border:none; border-radius:999px; padding:0.75rem 1.2rem; font-weight:700; cursor:pointer; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+    .feed { display:grid; gap:0.65rem; }
+    .item { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0.85rem; font-size:0.9rem; }
+    .item span { color:var(--muted); font-size:0.78rem; display:block; margin-bottom:0.25rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Kimbilio Radar</div>
+    <a href="/">Home</a>
+  </div>
+  <main>
+    <h1>See the pattern. Stay ahead of it.</h1>
+    <p class="sub">Anonymous pins. Crowd verification. A living map of what communities are noticing — not a panic feed.</p>
+
+    <div class="map" aria-label="Demo heatmap">
+      <div class="pin" style="left:28%;top:38%"></div>
+      <div class="pin" style="left:62%;top:52%"></div>
+      <div class="pin" style="left:47%;top:68%"></div>
+      <div class="pin" style="left:70%;top:30%"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.75rem">Drop an anonymous pin</h3>
+      <label>What did you notice?</label>
+      <select>
+        <option>Harassment on transit</option>
+        <option>Unsafe stretch at night</option>
+        <option>Aggressive following</option>
+        <option>Other community risk</option>
+      </select>
+      <label>Optional detail (no names)</label>
+      <textarea rows="3" placeholder="e.g. Matatu stage near the flyover, after 9pm — groups blocking path"></textarea>
+      <button type="button" onclick="alert('In production: held for crowd verification (2+ confirmations) before appearing on Radar. Thank you for helping keep the map trustworthy.')">Submit for verification</button>
+      <p class="note">Pins need community confirmation before they go live. No public naming of individuals. Emergency? Call 999 / 112 / 1195.</p>
+    </div>
+
+    <h3 style="margin:1.25rem 0 0.75rem">Recent verified signals (demo)</h3>
+    <div class="feed">
+      <div class="item"><span>Kilimani · 2h ago · verified ×3</span>Poor lighting path behind mall — multiple women reporting discomfort after 8pm.</div>
+      <div class="item"><span>Pipeline · 5h ago · verified ×2</span>Transit harassment pattern on evening route; travellers switching stages.</div>
+      <div class="item"><span>Juja · yesterday · verified ×4</span>Campus perimeter stretch flagged for follow-home attempts.</div>
+    </div>
+  </main>
+</body>
+</html>

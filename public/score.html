@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimbilio Score · Kimbilio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fff7f9; --surface:#fff; --ink:#1c1917; --muted:#78716c; --rose:#e11d72; --blush:#ffe4e9; --line:#fecdd3; --deep:#881337; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .top { border-bottom:1px solid var(--line); padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:800; display:flex; gap:0.5rem; align-items:center; }
+    .brand img { width:28px; height:28px; }
+    a { color:var(--rose); text-decoration:none; font-weight:600; font-size:0.9rem; }
+    main { max-width:800px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-family:'Fraunces',serif; font-size:1.8rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.5rem; }
+    .board { display:grid; gap:0.75rem; }
+    .row {
+      display:flex; align-items:center; justify-content:space-between; gap:1rem;
+      background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem 1.1rem;
+    }
+    .score { font-family:'Fraunces',serif; font-size:1.6rem; font-weight:700; color:var(--rose); min-width:3rem; text-align:right; }
+    .meta { font-size:0.8rem; color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem; margin:1.25rem 0; }
+    .btn { display:inline-block; background:var(--rose); color:white; border-radius:999px; padding:0.7rem 1.15rem; font-weight:700; border:none; cursor:pointer; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="/logo.svg" alt="" /> Kimbilio Score</div>
+    <a href="/">Home</a>
+  </div>
+  <main>
+    <h1>Make safety comparable.</h1>
+    <p class="sub">A public 0–100 score built from consent-aware community signals — estates, campuses, routes. Designed to be shared, improved, and discussed.</p>
+
+    <div class="board">
+      <div class="row"><div><strong>Chiromo Campus</strong><div class="meta">University · improving</div></div><div class="score">88</div></div>
+      <div class="row"><div><strong>Kilimani</strong><div class="meta">Estate · stable</div></div><div class="score">82</div></div>
+      <div class="row"><div><strong>Route 46 evening</strong><div class="meta">Transit · watch</div></div><div class="score">54</div></div>
+      <div class="row"><div><strong>Githurai interchange</strong><div class="meta">Transit · attention needed</div></div><div class="score">41</div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.5rem">Share your score</h3>
+      <p style="color:var(--muted);font-size:0.92rem;margin-bottom:0.85rem">“My estate is 82 on Kimbilio. What’s yours?” — the line that makes safety a conversation, not a secret.</p>
+      <button class="btn" type="button" onclick="navigator.share ? navigator.share({title:'Kimbilio Score', text:'My area scores 82 on Kimbilio. Refuge is closer than you think.', url:'https://kimbilio.vercel.app/score.html'}).catch(()=>{}) : alert('Copy: My area scores 82 on Kimbilio. https://kimbilio.vercel.app/score.html')">Share card</button>
+      <p class="note">Scores are directional community indicators, not official crime statistics. Methodology will be published as the network grows.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="k" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d72"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft shield / refuge mark -->
+  <path d="M100 18 C140 32 168 48 168 88 C168 140 130 168 100 184 C70 168 32 140 32 88 C32 48 60 32 100 18 Z" fill="#fff1f2" stroke="url(#k)" stroke-width="5"/>
+  <!-- Inner circle of care -->
+  <circle cx="100" cy="92" r="36" stroke="#e11d72" stroke-width="3" fill="none"/>
+  <circle cx="100" cy="92" r="12" fill="#e11d72"/>
+  <!-- Six small nodes = Circle of Six -->
+  <circle cx="100" cy="52" r="5" fill="#fb7185"/>
+  <circle cx="138" cy="72" r="5" fill="#fb7185"/>
+  <circle cx="138" cy="112" r="5" fill="#fb7185"/>
+  <circle cx="100" cy="132" r="5" fill="#fb7185"/>
+  <circle cx="62" cy="112" r="5" fill="#fb7185"/>
+  <circle cx="62" cy="72" r="5" fill="#fb7185"/>
+</svg>
